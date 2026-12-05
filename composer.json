@@ -16,11 +16,11 @@
         "typo3/cms-reports": "^14.1"
     },
     "require-dev": {
-        "a9f/fractor-composer-json": "^0.5.11",
-        "a9f/typo3-fractor": "^0.5.11",
+        "a9f/fractor-composer-json": "^1.1",
+        "a9f/typo3-fractor": "^1.1",
         "ergebnis/composer-normalize": "^2.59",
-        "phpstan/phpstan": "^2.3.7",
-        "ssch/typo3-rector": "^3.17.0",
+        "phpstan/phpstan": "^2.4.0",
+        "ssch/typo3-rector": "^3.18.0",
         "symplify/easy-coding-standard": "^13.3",
         "typo3/cms-backend": "^14.1",
         "typo3/cms-filelist": "^14.1",
@@ -49,7 +49,9 @@
     },
     "extra": {
         "typo3/cms": {
-            "cms-package-dir": "{$vendor-dir}/typo3/cms",
+            "Package": {
+                "providesPackages": {}
+            },
             "extension-key": "imageoptimizer",
             "web-dir": ".Build/public"
         }
@@ -57,9 +59,9 @@
     "scripts": {
         "ci:composer:normalize": "@composer normalize --no-check-lock --dry-run",
         "ci:composer:psr-verify": "@composer dumpautoload --optimize --strict-psr --no-plugins",
-        "ci:php:ecs": ".Build/bin/ecs check --config=Build/ecs/ecs.php",
-        "ci:php:fractor": ".Build/bin/fractor process --config Build/fractor/fractor.php --dry-run",
-        "ci:php:rector": ".Build/bin/rector process --config Build/rector/rector.php --dry-run",
+        "ci:php:ecs": ".Build/bin/ecs check --config Build/ecs/ecs.php",
+        "ci:php:fractor": ".Build/bin/fractor process --config Build/fractor/fractor.php --dry-run --no-progress-bar --ansi",
+        "ci:php:rector": ".Build/bin/rector process --config Build/rector/rector.php --dry-run --no-progress-bar --ansi",
         "ci:php:stan": ".Build/bin/phpstan analyse -c Build/phpstan/phpstan.neon --no-progress --no-interaction --memory-limit 4G",
         "fix:composer:normalize": "@composer normalize --no-check-lock",
         "fix:php:ecs": ".Build/bin/ecs check --config=Build/ecs/ecs.php --fix",
@@ -80,5 +82,18 @@
             "rm -rf phpstan.neon",
             "rm -rf rector.php"
         ]
+    },
+    "scripts-descriptions": {
+        "ci:composer:normalize": "Checks the composer.json.",
+        "ci:composer:psr-verify": "Verifies PSR-4 namespace correctness.",
+        "ci:php:ecs": "Checks the code style with easy coding standard.",
+        "ci:php:fractor": "Migrates code with Fractor in dry run mode.",
+        "ci:php:rector": "Migrates code with Rector in dry run mode.",
+        "ci:php:stan": "Runs PHPStan to check for static analysis errors.",
+        "fix:composer:normalize": "Normalizes composer.json file content.",
+        "fix:php:ecs": "Fixes the code style with easy coding standard.",
+        "fix:php:fractor": "Migrates code with Fractor.",
+        "fix:php:rector": "Migrates code with Rector.",
+        "phpstan:baseline": "Generates the PHPStan baseline file."
     }
 }
