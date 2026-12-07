@@ -65,10 +65,7 @@
         "ci:php:stan": ".Build/bin/phpstan analyse -c Build/phpstan/phpstan.neon --no-progress --no-interaction --memory-limit 4G",
         "fix:composer:normalize": "@composer normalize --no-check-lock",
         "fix:php:ecs": ".Build/bin/ecs check --config=Build/ecs/ecs.php --fix",
-        "fix:php:fractor": [
-            ".Build/bin/fractor process --config Build/fractor/fractor.php",
-            "@fix:composer:normalize"
-        ],
+        "fix:php:fractor": ".Build/bin/fractor process --config Build/fractor/fractor.php",
         "fix:php:rector": ".Build/bin/rector process --config Build/rector/rector.php",
         "phpstan:baseline": ".Build/bin/phpstan analyse -c Build/phpstan/phpstan.neon --no-progress --no-interaction --memory-limit 4G --generate-baseline=Build/phpstan/phpstan-baseline.neon --allow-empty-baseline",
         "prepare-release": [
