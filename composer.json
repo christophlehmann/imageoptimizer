@@ -12,6 +12,7 @@
         "progressive"
     ],
     "require": {
+        "php": "^8.2",
         "typo3/cms-core": "^14.1",
         "typo3/cms-reports": "^14.1"
     },
@@ -20,7 +21,7 @@
         "a9f/typo3-fractor": "^1.1",
         "ergebnis/composer-normalize": "^2.59",
         "phpstan/phpstan": "^2.4.0",
-        "ssch/typo3-rector": "^3.18.0",
+        "ssch/typo3-rector": "^3.19.0",
         "symplify/easy-coding-standard": "^13.3",
         "typo3/cms-backend": "^14.1",
         "typo3/cms-filelist": "^14.1",
@@ -44,6 +45,9 @@
             "typo3/cms-composer-installers": true
         },
         "bin-dir": ".Build/bin",
+        "platform": {
+            "php": "8.2.99"
+        },
         "sort-packages": true,
         "vendor-dir": ".Build/vendor"
     },
